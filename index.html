@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rak Sewa Buku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+  body { font-family: 'Poppins', sans-serif; margin: 0; background:#fdfaf7; color:#2d2d2d; overflow-x: hidden; }
+
+  /* --- HEADER & WA --- */
+  header { padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 24px; font-family: 'Playfair Display', serif; color: #5d4037; }
+  .wa-contact img { width: 35px; height: 35px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1)); }
+
+  /* --- HERO SECTION --- */
+  .hero { 
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; 
+    padding: 40px 48px; align-items: center; max-width: 1200px; margin: 0 auto; 
+  }
+  .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 48px); margin: 0; color: #3e2723; text-align: left; }
+  .hero p { margin: 15px 0; line-height: 1.6; color: #5d4037; font-size: 16px; text-align: left; }
+
+  .badge { 
+    background: #f1c40f; color: #3e2723; padding: 6px 16px; border-radius: 20px; 
+    font-size: 11px; font-weight: 700; display: inline-block; margin-bottom: 12px;
+    text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(241, 196, 15, 0.3);
+  }
+
+  .featured .book { width: 220px; margin: 0 auto; perspective: 1000px; }
+  .featured .book img { width: 100%; border-radius: 4px 16px 16px 4px; box-shadow: 15px 20px 35px rgba(0,0,0,0.15); border-left: 5px solid rgba(0,0,0,0.1); }
+
+  /* --- KETENTUAN SINGKAT (Gaya Baru Tanpa Garis Panjang) --- */
+  .ketentuan-container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+  .ketentuan-container h3 { font-family: 'Playfair Display', serif; font-size: 28px; text-align: center; margin-bottom: 40px; color: #5d4037; }
+  
+  .ketentuan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    justify-content: center;
+  }
+
+  .ketentuan-box {
+    background: #ffffff; 
+    padding: 30px; 
+    border-radius: 20px;
+    /* Pembatas diganti dengan shadow lembut agar terlihat modern */
+    box-shadow: 0 10px 30px rgba(93, 64, 55, 0.05); 
+    border: 1px solid rgba(161, 136, 127, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+
+  .ketentuan-box:hover { transform: translateY(-5px); }
+
+  .ketentuan-box h4 { 
+    margin: 0 0 12px 0; 
+    color: #3e2723; 
+    font-size: 18px; 
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  /* Garis pembatas kecil di bawah judul box */
+  .ketentuan-box h4::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #a1887f;
+    border-radius: 2px;
+  }
+
+  .ketentuan-box p { margin: 0; font-size: 14px; color: #795548; line-height: 1.6; }
+
+  /* --- RAK BUKU --- */
+  .section { padding: 40px 20px; max-width: 1100px; margin: 0 auto; }
+  .section h3 { font-family: 'Playfair Display', serif; font-size: 28px; text-align: center; margin-bottom: 50px; color: #5d4037; }
+
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 70px 25px; justify-content: center; }
+
+  .card { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center; }
+  .card img { width: 100%; max-width: 150px; aspect-ratio: 2/3; object-fit: cover; border-radius: 2px 10px 10px 2px; box-shadow: 5px 10px 20px rgba(0,0,0,0.15); border-left: 4px solid rgba(0,0,0,0.1); margin-bottom: 8px; }
+
+  .card h4 { font-size: 13.5px; margin: 0; color: #2d2d2d; line-height: 1.2; font-weight: 600; height: 34px; overflow: hidden; }
+  .card p { font-size: 11.5px; color: #795548; margin: 2px 0 0 0; } 
+  .status-ready { color: #27ae60; font-weight: 700; font-size: 11px; margin-top: 2px; text-transform: uppercase; }
+  .status-busy { color: #e74c3c; font-weight: 700; font-size: 11px; margin-top: 2px; text-transform: uppercase; }
+
+  .card::after { content: ""; position: absolute; bottom: -20px; width: 125%; height: 12px; background: linear-gradient(to bottom, #a1887f, #5d4037); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: -1; }
+
+  /* --- MOBILE RESPONSIVE --- */
+  @media (max-width: 768px) {
+    header { padding: 15px 20px; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 30px 20px; }
+    .hero h2, .hero p { text-align: center; }
+    .featured { order: 1; }
+    .hero-content { order: 2; align-items: center; }
+    .ketentuan-grid { grid-template-columns: 1fr; }
+    .ketentuan-box { align-items: center; text-align: center; }
+    .ketentuan-box h4::after { left: 50%; transform: translateX(-50%); }
+    .list { grid-template-columns: repeat(2, 1fr); gap: 55px 15px; }
+  }
+
+  footer { padding: 40px 24px; text-align: center; font-size: 12px; color: #795548; border-top: 1px solid #f0e6d6; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Rak Sewa Buku</h1>
+  <a href="https://wa.me/6281521519244" target="_blank" class="wa-contact">
+    <img src="WhatsApp.svg.webp" />
+  </a>
+</header>
+
+<section class="hero">
+  <div>
+    <h2>Temukan Buku,<br/>Sewa dengan Mudah</h2>
+    <p>Rak Sewa Buku adalah layanan penyewaan buku dengan sistem yang sederhana, transparan, dan terjadwal.</p>
+  </div>
+
+  <div class="featured">
+    <div class="book">
+      <span class="badge">Best Seller</span>
+      <img src="Sherlock-Holmes Koleksi-Kasus-1.jpg" />
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ketentuan">
+  <h3>Ketentuan Singkat</h3>
+  <div class="list">
+    <div class="card"><h4>Harga & Durasi</h4><p>7 hari atau 14 hari, sesuai kategori buku dan durasi yang dipilih.</p></div>
+    <div class="card"><h4>Denda</h4><p>Rp2.000 per hari keterlambatan.</p></div>
+    <div class="card"><h4>Kondisi Buku</h4><p>Peminjam bertanggung jawab atas kondisi buku selama masa sewa. Ketentuan lengkap dijelaskan pada formulir peminjaman.</p></div>
+    <div class="card"><h4>Pembayaran, Deposit & Identitas</h4><p>Hanya satu kali transfer (biaya sewa + deposit Rp20.000). Penyewa wajib mengunggah foto identitas (KTM/KTP/Kartu Pelajar) sebagai jaminan data peminjaman selama masa sewa.
+</p></div>
+    <div class="card"><h4>Waiting List</h4><p>Antrean dicatat dan dihubungi saat tersedia (ready).</p></div>
+    <div class="card"><h4>Note</h4><p>Dengan melanjutkan proses peminjaman, penyewa dianggap telah membaca dan menyetujui seluruh ketentuan yang berlaku.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h3>Kategori Premium</h3>
+  <div class="list">
+    <div class="card" onclick="openModal('sherlock')">
+      <img src="Sherlock-Holmes Koleksi-Kasus-1.jpg"/>
+      <h4>Sherlock Holmes Koleksi Kasus 1</h4>
+      <p>832 Halaman</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h3>Kategori Standard</h3>
+  <div class="list">
+    <div class="card" onclick="openModal('laut')">
+      <img src= "laut bercerita.jpg">
+      <h4>Laut Bercerita oleh Leila S. Chudori</h4>
+      <p>377 Halaman</p>
+    </div>
+
+    <div class="card" onclick="openModal('bedebah')">
+      <img src="negeri para bedebah.jpg" />
+      <h4>Negeri Para Bedebah oleh Tere Liye</h4>
+      <p>433 Halaman</p>
+    </div>
+
+    <div class="card" onclick="openModal('ujung')">
+      <img src="negeri di ujung tanduk.jpg" />
+      <h4>Negeri di Ujung Tanduk oleh Tere Liye</h4>
+      <p>359 Halaman</p>
+    </div>
+  </div>
+</section>
+
+<footer>© Rak Sewa Buku — Sistem sewa buku sederhana & transparan</footer>
+
+<!-- MODAL -->
+<div id="bookModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter: blur(4px); justify-content:center; align-items:center; z-index:1000; padding:20px;">
+  <div style="background:#fff; border-radius:24px; padding:28px; max-width:380px; width:100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position:relative;">
+    
+    <h3 id="modalTitle" style="font-size:18px; margin:0 0 16px 0; line-height:1.4; color:#2d2d2d;"></h3>
+    
+    <div style="background:#f9f6f0; border-radius:16px; padding:16px; margin-bottom:16px;">
+      <ul style="font-size:13px; color:#555; padding:0; margin:0; list-style:none;">
+        <li style="margin-bottom:8px; display:flex; justify-content:space-between;">
+          <span>Harga Sewa:</span> <strong id="modalPrice" style="color:#2d2d2d; text-align:right; margin-left:10px;"></strong>
+        </li>
+        <li style="margin-bottom:8px; display:flex; justify-content:space-between;">
+          <span>Durasi:</span> <span style="font-weight:600;">7 / 14 hari</span>
+        </li>
+        <li style="margin-bottom:8px; display:flex; justify-content:space-between;">
+          <span>Denda:</span> <span style="font-weight:600; color:#c0392b;">Rp2.000 / hari</span>
+        </li>
+        <li style="display:flex; justify-content:space-between;">
+          <span>Deposit:</span> <span style="font-weight:600;">Rp20.000</span>
+        </li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+      <span style="font-size:13px; color:#666;">Status:</span>
+      <strong id="modalStatus" style="font-size:13px; font-weight:700;"></strong>
+    </div>
+
+    <div id="modalActions" style="display:flex; flex-direction:column; gap:10px;"></div>
+    
+    <button onclick="closeModal()" style="margin-top:12px; padding:12px; width:100%; border:none; border-radius:14px; background:none; color:#888; font-size:13px; cursor:pointer; font-weight:500;">Tutup</button>
+  </div>
+</div>
+
+<script>
+// 1. URL APPS SCRIPT
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEQXJPXJwdvbPOL0b4tndKlu-beB0PS-IJF_POwtCIldG0An2bCEH2uokU-eUYlBvhFg/exec";
+
+// 2. MASUKKAN LINK GFORM MASING-MASING DI SINI
+const bookData = {
+  'sherlock': {
+    title: 'Sherlock Holmes – Koleksi Kasus 1',
+    price: 'Rp10.000 (7 hari) / Rp18.000 (14 hari)',
+    sewaLink: 'https://forms.gle/Zxgg5GMjWG6JoyRL8', // Ganti dengan link pinjam Sherlock
+    waitLink: 'https://forms.gle/kf9uj9EYnj4K7wWS8'    // Ganti dengan link waiting Sherlock
+  },
+  'laut': {
+    title: 'Laut Bercerita',
+    price: 'Rp8.000 (7 hari) / Rp15.000 (14 hari)',
+    sewaLink: 'https://forms.gle/MVpEpvqc2veGeki7A',     // Ganti dengan link pinjam Laut
+    waitLink: 'https://forms.gle/v6zYaoZATQEBcyHx7'       // Ganti dengan link waiting Laut
+  },
+  'bedebah': {
+    title: 'Negeri Para Bedebah',
+    price: 'Rp8.000 (7 hari) / Rp15.000 (14 hari)',
+    sewaLink: 'https://forms.gle/bMzsYrCaBs4uVxRf6',  // Ganti dengan link pinjam Bedebah
+    waitLink: 'https://forms.gle/izt4o61n5EUij2tv5'    // Ganti dengan link waiting Bedebah
+  },
+  'ujung': {
+    title: 'Negeri di Ujung Tanduk',
+    price: 'Rp8.000 (7 hari) / Rp15.000 (14 hari)',
+    sewaLink: 'https://forms.gle/tNFhK3c1Xjfv5a8x5',    // Ganti dengan link pinjam Ujung
+    waitLink: 'https://forms.gle/RB9N8mVnPnh33EcEA'      // Ganti dengan link waiting Ujung
+  }
+};
+
+let currentStatus = {}; 
+
+async function fetchStatus() {
+  try {
+    const response = await fetch(SCRIPT_URL);
+    currentStatus = await response.json();
+    updateUI();
+  } catch (err) {
+    console.error("Gagal sinkronisasi status:", err);
+  }
+}
+
+function updateUI() {
+  for (let id in currentStatus) {
+    const card = document.querySelector(`[onclick="openModal('${id}')"]`);
+    if (card) {
+      let statusDiv = card.querySelector('div[class^="status-"]');
+      
+      // Jika div status belum ada, buat baru (biar muncul di bawah gambar)
+      if (!statusDiv) {
+        statusDiv = document.createElement('div');
+        card.appendChild(statusDiv);
+      }
+
+      const isReady = currentStatus[id].toLowerCase() === 'ready';
+      statusDiv.className = isReady ? 'status-ready' : 'status-busy';
+      statusDiv.style.fontSize = "12px";
+      statusDiv.style.marginTop = "6px";
+      statusDiv.style.color = isReady ? "green" : "#c0392b";
+      statusDiv.innerHTML = isReady ? '● Ready' : '● Dipinjam';
+    }
+  }
+}
+
+function openModal(bookId) {
+  const titleEl = document.getElementById('modalTitle');
+  const statusEl = document.getElementById('modalStatus');
+  const priceEl = document.getElementById('modalPrice');
+  const actionsEl = document.getElementById('modalActions');
+  const modal = document.getElementById('bookModal');
+
+  const book = bookData[bookId];
+const status = currentStatus[bookId] || 'Ready'; 
+  const isReady = status.toLowerCase() === 'ready';
+
+  titleEl.innerText = book.title;
+  priceEl.innerText = book.price;
+  
+  // Format Status di Modal
+  statusEl.innerHTML = isReady ? '● Ready' : '● Sedang Dipinjam';
+  statusEl.style.color = isReady ? '#27ae60' : '#c0392b';
+
+  actionsEl.innerHTML = '';
+  if (isReady) {
+    actionsEl.innerHTML = `
+      <a href="${book.sewaLink}" target="_blank" 
+         style="display:block; text-align:center; padding:14px; border-radius:14px; background:#2d2d2d; color:#fff; text-decoration:none; font-size:14px; font-weight:600; transition:0.2s;">
+         Sewa Sekarang
+      </a>`;
+  } else {
+    actionsEl.innerHTML = `
+      <div style="background:#fff3cd; padding:12px; border-radius:12px; border:1px solid #ffeeba;">
+        <p style="color:#856404; font-size:11px; margin:0 0 8px 0; text-align:center;">Buku ini sedang dipinjam oleh pembaca lain.</p>
+        <a href="${book.waitLink}" target="_blank" 
+           style="display:block; text-align:center; padding:12px; border-radius:12px; background:#e6d3a3; color:#2d2d2d; text-decoration:none; font-size:13px; font-weight:bold;">
+           Daftar Waiting List
+        </a>
+      </div>`;
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('bookModal').style.display = 'none';
+}
+
+window.onload = fetchStatus;
+</script>
+
+</body>
+</html>
